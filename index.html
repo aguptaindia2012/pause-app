@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1519">
+  <meta name="description" content="Pause — space out cigarettes and drink water first.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pause">
+  <title>Pause</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main id="app">
+    <!-- HOME -->
+    <section id="view-home" class="view home">
+      <header class="topbar">
+        <h1>Pause</h1>
+        <span id="home-week" class="muted"></span>
+      </header>
+
+      <div id="banner" class="banner" hidden>
+        <p id="banner-text"></p>
+        <button id="banner-close" class="icon-btn" aria-label="Dismiss">✕</button>
+      </div>
+
+      <div id="backup-reminder" class="banner backup" hidden>
+        <p><span id="backup-text">It's been a while since your last backup.</span></p>
+        <div class="banner-actions">
+          <button id="backup-now" class="btn small primary">💾 Back up now</button>
+          <button id="backup-later" class="btn small ghost">Later</button>
+        </div>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-track" cx="100" cy="100" r="88"/>
+          <circle id="ring-progress" class="ring-progress" cx="100" cy="100" r="88" transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="ring-center" aria-live="polite">
+          <div id="ring-label" class="ring-label"></div>
+          <div id="ring-time" class="ring-time"></div>
+          <div id="ring-sub" class="ring-sub"></div>
+        </div>
+      </div>
+
+      <p id="gap-line" class="gap-line"></p>
+
+      <div class="today-strip">
+        <div><b id="t-smoke">0</b><span>Cigarettes</span></div>
+        <div><b id="t-water">0</b><span>Water</span></div>
+        <div><b id="t-meal">0</b><span>Meals</span></div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-water" class="action water"><span class="emoji">💧</span><span>Water</span></button>
+        <button id="btn-meal" class="action meal"><span class="emoji">🍽️</span><span>Meal</span></button>
+        <button id="btn-smoke" class="action smoke"><span class="emoji">🚬</span><span>Smoked</span></button>
+      </div>
+    </section>
+
+    <!-- Rendered by app.js -->
+    <section id="view-history" class="view" hidden></section>
+    <section id="view-insights" class="view" hidden></section>
+    <section id="view-settings" class="view" hidden></section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#home" data-tab="home"><span class="emoji">⏱️</span><span>Home</span></a>
+    <a href="#history" data-tab="history"><span class="emoji">📜</span><span>History</span></a>
+    <a href="#insights" data-tab="insights"><span class="emoji">📊</span><span>Insights</span></a>
+    <a href="#settings" data-tab="settings"><span class="emoji">⚙️</span><span>Settings</span></a>
+  </nav>
+
+  <div id="backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
