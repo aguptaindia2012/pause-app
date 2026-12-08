@@ -4,7 +4,7 @@ import * as db from './db.js';
 import * as T from './timer.js';
 import * as I from './insights.js';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const CHECK_AGAIN_MS = 5 * T.MIN;  // urge flow "check again" timer
 const RING_LEN = 2 * Math.PI * 88; // ring circumference (r=88)
 
@@ -52,6 +52,11 @@ function eventText(e) {
   return LABEL[e.type] || e.type;
 }
 
+// Light haptic tap (Android Chrome). Silently ignored where unsupported.
+function haptic(ms = 18) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch { /* ignore */ }
+}
+
 // ---------- persistence ----------
 async function saveSettings() {
   const ok = await db.putSettings(state.settings);
@@ -62,6 +67,7 @@ async function addEvent(partial, msg) {
   const nowIso = new Date().toISOString(); // ISO UTC
   const ev = { id: uid(), timestamp: nowIso, ...partial, createdAt: nowIso, updatedAt: nowIso };
   if (ev.type === 'water' && !ev.amountMl) ev.amountMl = state.settings.glassMl;
+  if (['smoke', 'water', 'meal'].includes(ev.type)) haptic();
   state.events.push(ev);
   sortEvents(state.events);
   const ok = await db.putEvent(ev);
@@ -371,10 +377,12 @@ function renderHistory() {
   }).join('');
 
   view.innerHTML = `
-    <header class="topbar"><h1>History</h1><button class="btn small" id="add-past">＋ Add past entry</button></header>
+    <header class="topbar"><h1>History</h1></header>
     <p class="muted small">Tap or long-press an entry to edit its time. Swipe left to delete.</p>
     ${cards || '<div class="empty">Nothing logged yet.<br>Entries you log will show up here.</div>'}
-    ${keys.length > shown.length ? '<button class="btn ghost" id="more-days">Show older days</button>' : ''}`;
+    ${keys.length > shown.length ? '<button class="btn ghost" id="more-days">Show older days</button>' : ''}
+    <div class="dock"><button class="btn primary" id="add-past">＋ Add past entry</button></div>`;
+  view.classList.add('has-dock');
 
   $('#add-past').onclick = openAddPastSheet;
   const more = $('#more-days');
@@ -500,11 +508,11 @@ function renderInsights() {
 
   $('#view-insights').innerHTML = `
     <header class="topbar"><h1>Insights</h1></header>
-    <div class="week-nav">
+    <div class="dock"><div class="week-nav">
       <button id="wk-prev" aria-label="Previous week" ${k <= 0 ? 'disabled' : ''}>‹</button>
       <div class="label"><b>Week ${k + 1}${k === current ? ' · this week' : ''}</b><span class="muted small">${range}</span></div>
       <button id="wk-next" aria-label="Next week" ${k >= current ? 'disabled' : ''}>›</button>
-    </div>
+    </div></div>
 
     <div class="card">
       <h3>Cigarettes per day</h3>
@@ -552,6 +560,7 @@ function renderInsights() {
       ${I.heatStrip(w.hourSmokes, w.hourUrges)}
     </div>`;
 
+  $('#view-insights').classList.add('has-dock');
   $('#wk-prev').onclick = () => { state.insightsWeek = k - 1; renderInsights(); };
   $('#wk-next').onclick = () => { state.insightsWeek = k + 1 >= current ? null : k + 1; renderInsights(); };
 }
@@ -647,7 +656,7 @@ function renderSettings() {
 function applyTheme() {
   const theme = state.settings?.theme === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
-  $('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f4f7f8' : '#0f1519');
+  $('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f4f7f8' : '#000000');
 }
 
 // ---------- EXPORT / IMPORT ----------

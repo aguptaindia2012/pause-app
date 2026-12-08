@@ -1,6 +1,6 @@
 // service-worker.js — caches every asset for full offline use.
 // IMPORTANT: bump VERSION whenever you change any file, so phones pick up the update.
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE = `pause-${VERSION}`;
 const ASSETS = [
   './',

@@ -75,3 +75,10 @@ file twice never creates duplicates, and nothing on the phone is deleted.
 - The app calls `navigator.storage.persist()` so the browser doesn't clear the data on its own.
 - When the service worker updates, it deletes only old `pause-*` file caches. It never touches
   IndexedDB or localStorage.
+
+## Target device
+
+Built only for Android Chrome, installed with Add to Home Screen. It's designed for portrait screens
+360–430px wide, with orientation locked to portrait. On a wider screen the phone layout is centred.
+It respects safe areas (notch and gesture bar), uses `dvh` units, and disables pull-to-refresh and
+double-tap zoom. Logging gives a light haptic tap. The default theme is AMOLED black.
